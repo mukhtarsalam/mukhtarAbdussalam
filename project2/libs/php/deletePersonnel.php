@@ -7,11 +7,9 @@
 
 	$query = $conn->prepare('DELETE FROM personnel WHERE id = ?');
 	
-	$query->bind_param("i", $_REQUEST['id']);
-
-	$query->execute();
-	
-	if (false === $query) {
+	if (!$query
+	    || !$query->bind_param("i", $_REQUEST['id'])
+	    || !$query->execute()) {
 
 		$output['status']['code'] = "400";
 		$output['status']['name'] = "executed";

@@ -12,11 +12,9 @@ $departmentLocationID = $_POST['locationID'];
 
 $query = $conn->prepare('UPDATE department SET name = ?, locationID = ? WHERE id = ?');
 
-$query->bind_param("ssi", $departmentName, $departmentLocationID, $departmentId);
-
-$query->execute();
-
-if (!$query) {
+if (!$query
+    || !$query->bind_param("ssi", $departmentName, $departmentLocationID, $departmentId)
+    || !$query->execute()) {
     $output['status']['code'] = "400";
     $output['status']['name'] = "executed";
     $output['status']['description'] = "query failed";

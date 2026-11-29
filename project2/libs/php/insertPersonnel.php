@@ -1,4 +1,3 @@
-
 <?php
 
 
@@ -30,11 +29,9 @@
 
 	$query = $conn->prepare('INSERT INTO personnel (firstName, lastName, jobTitle, email, departmentID) VALUES(?, ?, ?, ?, ?)');
 
-	$query->bind_param("ssssi", $_POST['firstName'], $_POST['lastName'], $_POST['jobTitle'], $_POST['email'], $_POST['departmentID']);
-
-	$query->execute();
-	
-	if (false === $query) {
+	if (!$query
+	    || !$query->bind_param("ssssi", $_POST['firstName'], $_POST['lastName'], $_POST['jobTitle'], $_POST['email'], $_POST['departmentID'])
+	    || !$query->execute()) {
 
 		$output['status']['code'] = "400";
 		$output['status']['name'] = "executed";

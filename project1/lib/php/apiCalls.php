@@ -1,5 +1,6 @@
 <?php
 include_once('apiKeys.php');
+requireGazetteerConfiguration(['Open Exchange Rates' => $openExchangeKey, 'GeoNames' => $geonameUser, 'OpenWeather' => $openweatherKey, 'API Ninjas' => $appNinjaKey]);
 $executionStartTime = microtime(true) / 1000;
 $restCountryUrl = "https://restcountries.com/v3.1/name/".$_REQUEST['restName']."?fullText=true";
 $openExchangeUrl = "https://openexchangerates.org/api/latest.json?app_id=".$openExchangeKey;

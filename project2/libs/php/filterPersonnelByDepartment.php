@@ -25,11 +25,9 @@
 
 	$query = $conn->prepare('SELECT `p`.`id`, `p`.`firstName`, `p`.`lastName`, `p`.`email`, `p`.`jobTitle`, `d`.`id` as `departmentID`, `d`.`name` AS `departmentName`, `l`.`id` as `locationID`, `l`.`name` AS `locationName` FROM `personnel` `p` LEFT JOIN `department` `d` ON (`d`.`id` = `p`.`departmentID`) LEFT JOIN `location` `l` ON (`l`.`id` = `d`.`locationID`) WHERE `d`.`id` = ? ORDER BY `p`.`lastName`, `p`.`firstName`, `d`.`name`, `l`.`name`');
 
-  $query->bind_param("i", $_GET['id']);
-
-	$query->execute();
-	
-	if (false === $query) {
+  if (!$query
+      || !$query->bind_param("i", $_GET['id'])
+      || !$query->execute()) {
 
 		$output['status']['code'] = "400";
 		$output['status']['name'] = "executed";

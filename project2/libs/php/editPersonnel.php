@@ -15,11 +15,9 @@ $departmentID = $_POST['departmentID'];
 
 $query = $conn->prepare('UPDATE personnel SET firstName = ?, lastName = ?, jobTitle = ?, email = ?, departmentID = ? WHERE id = ?');
 
-$query->bind_param("ssssii", $firstName, $lastName, $jobTitle, $email, $departmentID, $personnelId);
-
-$query->execute();
-
-if (!$query) {
+if (!$query
+    || !$query->bind_param("ssssii", $firstName, $lastName, $jobTitle, $email, $departmentID, $personnelId)
+    || !$query->execute()) {
     $output['status']['code'] = "400";
     $output['status']['name'] = "executed";
     $output['status']['description'] = "query failed";

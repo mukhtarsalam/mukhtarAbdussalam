@@ -1,5 +1,6 @@
 <?php
 include_once('apiKeys.php');
+requireGazetteerConfiguration(['Open Exchange Rates' => $openExchangeKey]);
 	$executionStartTime = microtime(true);
 
     $url="https://openexchangerates.org/api/latest.json?app_id=".$openExchangeKey;

@@ -1,5 +1,6 @@
 <?php
 include_once('apiKeys.php');
+requireGazetteerConfiguration(['OpenCage' => $openCageKey]);
 	$executionStartTime = microtime(true);
 
     $url='https://api.opencagedata.com/geocode/v1/json?countrycode='. $_REQUEST['countryCode']  .'&pretty=1&key='.$openCageKey.'&q=' . $_REQUEST['userCountry'] ;

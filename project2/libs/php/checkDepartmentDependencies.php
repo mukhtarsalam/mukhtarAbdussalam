@@ -9,10 +9,9 @@ include("config.php");
 
 // Checking if the Department has dependencies
 $checkDependenciesQuery = $conn->prepare('SELECT COUNT(*) FROM personnel WHERE departmentID = ?');
-$checkDependenciesQuery->bind_param("i", $_REQUEST['id']);
-$success = $checkDependenciesQuery->execute();
-
-if(!$success) {
+if (!$checkDependenciesQuery
+    || !$checkDependenciesQuery->bind_param("i", $_REQUEST['id'])
+    || !$checkDependenciesQuery->execute()) {
     $output['status']['code'] = "400";
     $output['status']['name'] = "executed";
     $output['status']['description'] = "error checking dependencies";
@@ -27,11 +26,9 @@ $result = $checkDependenciesQuery->get_result();
 $row = $result->fetch_assoc();
 	$query = $conn->prepare('SELECT id, name, locationID FROM department WHERE id =  ?');
 
-	$query->bind_param("i", $_POST['id']);
-
-	$query->execute();
-	
-	if (false === $query) {
+	if (!$query
+	    || !$query->bind_param("i", $_POST['id'])
+	    || !$query->execute()) {
 
 		$output['status']['code'] = "400";
 		$output['status']['name'] = "executed";
