@@ -24,11 +24,9 @@
 
 	$query = $conn->prepare('SELECT `id`, `firstName`, `lastName`, `email`, `jobTitle`, `departmentID` FROM `personnel` WHERE `id` = ?');
 
-	$query->bind_param("i", $_POST['id']);
-
-	$query->execute();
-	
-	if (false === $query) {
+	if (!$query
+	    || !$query->bind_param("i", $_POST['id'])
+	    || !$query->execute()) {
 
 		$output['status']['code'] = "400";
 		$output['status']['name'] = "executed";

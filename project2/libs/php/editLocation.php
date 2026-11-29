@@ -13,17 +13,14 @@ $locationName = $_POST['locationName'];
 
 $query = $conn->prepare('UPDATE location SET name = ? WHERE id = ?');
 
-$query->bind_param("si", $locationName, $locationId);
-
-$success = $query->execute();
-
-if (!$success) {
+if (!$query
+    || !$query->bind_param("si", $locationName, $locationId)
+    || !$query->execute()) {
     $output['status']['code'] = "400";
     $output['status']['name'] = "executed";
-    $output['status']['description'] = "query failed: " . $conn->error;
+    $output['status']['description'] = "query failed";
     $output['data'] = [];
 
-    $query->close();
     mysqli_close($conn);
 
     echo json_encode($output);

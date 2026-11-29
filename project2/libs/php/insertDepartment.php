@@ -29,11 +29,9 @@
 
 	$query = $conn->prepare('INSERT INTO department (name, locationID) VALUES(?,?)');
 
-	$query->bind_param("si", $_POST['name'], $_POST['locationID']);
-
-	$query->execute();
-	
-	if (false === $query) {
+	if (!$query
+	    || !$query->bind_param("si", $_POST['name'], $_POST['locationID'])
+	    || !$query->execute()) {
 
 		$output['status']['code'] = "400";
 		$output['status']['name'] = "executed";

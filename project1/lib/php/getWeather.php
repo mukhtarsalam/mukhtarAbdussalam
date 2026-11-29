@@ -1,5 +1,6 @@
 <?php
 include_once('apiKeys.php');
+requireGazetteerConfiguration(['OpenWeather' => $openweatherKey]);
 	$executionStartTime = microtime(true);
 
     $url="https://api.openweathermap.org/data/3.0/onecall?lat=".$_REQUEST['latitude']  ."&lon=".$_REQUEST['longitude']."&exclude=hourly,minutely&units=metric&appid=".$openweatherKey;

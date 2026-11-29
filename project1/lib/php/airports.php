@@ -1,5 +1,6 @@
 <?php
 include_once('apiKeys.php');
+requireGazetteerConfiguration(['API Ninjas' => $appNinjaKey]);
 	$executionStartTime = microtime(true);
 
     $url='https://api.api-ninjas.com/v1/airports?country='. $_REQUEST['countryCode'].'&X-Api-Key='.$appNinjaKey;

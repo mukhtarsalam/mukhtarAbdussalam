@@ -25,11 +25,9 @@ $executionStartTime = microtime(true);
 	// SQL statement accepts parameters and so is prepared to avoid SQL injection.
 	$query = $conn->prepare('INSERT INTO location (name) VALUES(?)');
 
-	$query->bind_param("s", $_POST['name']);
-
-	$query->execute();
-	
-	if (false === $query) {
+	if (!$query
+	    || !$query->bind_param("s", $_POST['name'])
+	    || !$query->execute()) {
 
 		$output['status']['code'] = "400";
 		$output['status']['name'] = "executed";

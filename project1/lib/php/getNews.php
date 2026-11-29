@@ -1,5 +1,6 @@
 <?php
 include_once('apiKeys.php');
+requireGazetteerConfiguration(['NewsData.io' => $news]);
 	$executionStartTime = microtime(true);
 $url = "https://newsdata.io/api/1/news?apikey=".$news."&country=".$_REQUEST['countryCode']."&size=10&language=en";
 	$ch = curl_init();

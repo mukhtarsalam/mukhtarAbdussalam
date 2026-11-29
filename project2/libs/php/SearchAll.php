@@ -28,11 +28,9 @@
 
   $likeText = "%" . $_REQUEST['txt'] . "%";
 
-  $query->bind_param("ssssss", $likeText, $likeText, $likeText, $likeText, $likeText, $likeText);
-
-	$query->execute();
-	
-	if (false === $query) {
+  if (!$query
+      || !$query->bind_param("ssssss", $likeText, $likeText, $likeText, $likeText, $likeText, $likeText)
+      || !$query->execute()) {
 
 		$output['status']['code'] = "400";
 		$output['status']['name'] = "executed";
